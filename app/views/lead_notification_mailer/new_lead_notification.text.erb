@@ -1,0 +1,20 @@
+New Lead Created
+================
+
+A new lead has been added to the CRM.
+
+Name: <%= [@lead.first_name, @lead.last_name].compact_blank.join(' ').presence || 'N/A' %>
+<% if @lead.company_name.present? %>Company: <%= @lead.company_name %><% end %>
+<% if @lead.email.present? %>Email: <%= @lead.email %><% end %>
+<% if @lead.phone.present? %>Phone: <%= @lead.phone %><% end %>
+<% if @lead.source.present? %>Source: <%= @lead.source %><% end %>
+<% if @lead.industry.present? %>Industry: <%= @lead.industry %><% end %>
+<% if @lead.notes.present? %>
+Notes:
+<%= @lead.notes %>
+<% end %>
+
+View Lead in CRM: <%= @lead_url %>
+
+---
+This is an automated notification from your CRM system.

@@ -1,0 +1,58 @@
+<h2>New Lead Created</h2>
+
+<p>A new lead has been added to the CRM.</p>
+
+<table style="border-collapse: collapse; width: 100%; max-width: 600px;">
+  <tr>
+    <td style="padding: 8px 12px; font-weight: bold; vertical-align: top; width: 180px;">Name:</td>
+    <td style="padding: 8px 12px;">
+      <%= [@lead.first_name, @lead.last_name].compact_blank.join(' ').presence || 'N/A' %>
+    </td>
+  </tr>
+  <% if @lead.company_name.present? %>
+  <tr>
+    <td style="padding: 8px 12px; font-weight: bold; vertical-align: top;">Company:</td>
+    <td style="padding: 8px 12px;"><%= @lead.company_name %></td>
+  </tr>
+  <% end %>
+  <% if @lead.email.present? %>
+  <tr>
+    <td style="padding: 8px 12px; font-weight: bold; vertical-align: top;">Email:</td>
+    <td style="padding: 8px 12px;"><%= mail_to @lead.email %></td>
+  </tr>
+  <% end %>
+  <% if @lead.phone.present? %>
+  <tr>
+    <td style="padding: 8px 12px; font-weight: bold; vertical-align: top;">Phone:</td>
+    <td style="padding: 8px 12px;"><%= @lead.phone %></td>
+  </tr>
+  <% end %>
+  <% if @lead.source.present? %>
+  <tr>
+    <td style="padding: 8px 12px; font-weight: bold; vertical-align: top;">Source:</td>
+    <td style="padding: 8px 12px;"><%= @lead.source %></td>
+  </tr>
+  <% end %>
+  <% if @lead.industry.present? %>
+  <tr>
+    <td style="padding: 8px 12px; font-weight: bold; vertical-align: top;">Industry:</td>
+    <td style="padding: 8px 12px;"><%= @lead.industry %></td>
+  </tr>
+  <% end %>
+  <% if @lead.notes.present? %>
+  <tr>
+    <td style="padding: 8px 12px; font-weight: bold; vertical-align: top;">Notes:</td>
+    <td style="padding: 8px 12px;"><%= simple_format(@lead.notes) %></td>
+  </tr>
+  <% end %>
+</table>
+
+<p style="margin-top: 20px;">
+  <a href="<%= @lead_url %>" style="background-color: #4F46E5; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">
+    View Lead in CRM
+  </a>
+</p>
+
+<p style="margin-top: 20px; color: #6b7280; font-size: 12px;">
+  This is an automated notification from your CRM system.
+</p>
